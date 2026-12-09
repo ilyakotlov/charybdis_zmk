@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: badjeff
       url-base: https://github.com/badjeff
+    - name: ykiewang
+      url-base: https://github.com/ykiewang
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -12,5 +14,10 @@ manifest:
     - name: zmk-split-peripheral-input-relay
       remote: badjeff
       revision: main
+    # KeyBeacon: layer, modifiers, battery and BLE profile shown on the computer.
+    # Pin a release tag, never main.
+    - name: zmk-keybeacon
+      remote: ykiewang
+      revision: v1.4.4
   self:
     path: config
