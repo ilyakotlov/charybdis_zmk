@@ -36,6 +36,19 @@
                                <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
         };
     };
+    behaviors {
+        // Auto mouse layer keys that are excluded from ending the layer: tap sends the
+        // base key (Tab, X, C -> Cmd+Tab / Cmd+X / Cmd+C work right after moving the
+        // trackball), hold activates the layer as before (MOUSE_HOLD, SCROLL, SNIPING).
+        ht_mo: hold_tap_mo {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
+            bindings = <&mo>, <&kp>;
+        };
+    };
     keymap {
         compatible = "zmk,keymap";
         default_layer {
@@ -75,9 +88,9 @@
             label = "POINTER";
             bindings = <
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &mo 4  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &ht_mo 4 TAB  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &trans  &trans  &kp RSHFT  &kp RCTRL  &kp RALT  &kp RGUI  &trans
-                &trans  &trans  &mo 5  &mo 6  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LALT
+                &trans  &trans  &ht_mo 5 X  &ht_mo 6 C  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LALT
                 &mkp RCLK  &mkp LCLK  &mo 1  &mo 2  &trans
                 &mo 7  &mkp RCLK  &mkp MCLK
             >;
